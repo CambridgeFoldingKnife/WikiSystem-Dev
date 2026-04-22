@@ -1,0 +1,194 @@
+:root {
+  /* 默认暗色主题 */
+  --bg-primary: #202020;
+  --bg-secondary: #1e1e1e;
+  --bg-tertiary: #2a2a2a;
+  --bg-hover: rgba(255, 255, 255, 0.05);
+  --bg-graph: #1e1e1e;
+  
+  --border-color: rgba(255, 255, 255, 0.08);
+  
+  --text-primary: #e5e5e5;
+  --text-secondary: #c9c9c9;
+  --text-muted: #666666;
+  
+  --accent-color: #7aa2f7;
+  --accent-bg: rgba(122, 162, 247, 0.1);
+  
+  --success-color: #22c55e;
+  --warning-color: #f59e0b;
+  --error-color: #ef4444;
+  
+  /* 图谱主题色 */
+  --graph-bg: #1e1e1e;
+  --graph-node: #5a5a5a;
+  --graph-node-hover: #a0a0a0;
+  --graph-node-active: #e0e0e0;
+  --graph-link: rgba(120, 120, 120, 0.25);
+  --graph-link-hover: rgba(180, 180, 180, 0.6);
+  --graph-label: #888888;
+  --graph-label-hover: #ffffff;
+}
+
+/* 浅色主题 */
+[data-theme="light"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --bg-tertiary: #e8e8e8;
+  --bg-hover: rgba(0, 0, 0, 0.05);
+  --bg-graph: #fafafa;
+  
+  --border-color: rgba(0, 0, 0, 0.1);
+  
+  --text-primary: #2d2d2d;
+  --text-secondary: #555555;
+  --text-muted: #888888;
+  
+  --accent-color: #4a7c59;
+  --accent-bg: rgba(74, 124, 89, 0.1);
+  
+  --success-color: #22c55e;
+  --warning-color: #f59e0b;
+  --error-color: #ef4444;
+  
+  /* 图谱浅色主题色 */
+  --graph-bg: #fafafa;
+  --graph-node: #888888;
+  --graph-node-hover: #555555;
+  --graph-node-active: #2d2d2d;
+  --graph-link: rgba(150, 150, 150, 0.3);
+  --graph-link-hover: rgba(100, 100, 100, 0.6);
+  --graph-label: #666666;
+  --graph-label-hover: #2d2d2d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+    Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#app {
+  height: 100%;
+  width: 100%;
+}
+
+code {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+::selection {
+  background-color: var(--accent-color);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-color);
+}
+
+/* 滚动条在浅色主题下的调整 */
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #cccccc;
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: #aaaaaa;
+}
+
+/* 赛博朋克主题 - Cyberpunk（多彩发光风格） */
+[data-theme="cyberpunk"] {
+  /* 背景：纯黑底色 */
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #111111;
+  --bg-tertiary: #1a1a1a;
+  --bg-hover: rgba(0, 255, 200, 0.1);
+  --bg-graph: #050505;
+
+  /* 边框：霓虹色边框 */
+  --border-color: rgba(0, 255, 200, 0.2);
+
+  /* 文字 */
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --text-muted: #606060;
+
+  /* 主强调色：霓虹青绿 */
+  --accent-color: #00ffc8;
+  --accent-bg: rgba(0, 255, 200, 0.15);
+
+  /* 次强调色 */
+  --success-color: #00ff9f;
+  --warning-color: #ffaa00;
+  --error-color: #ff3366;
+
+  /* 图谱主题色 - 多彩霓虹 */
+  --graph-bg: #050505;
+  --graph-node: #333333;
+  --graph-node-hover: #00ffc8;
+  --graph-node-active: #ff00ff;
+  --graph-link: rgba(0, 255, 200, 0.3);
+  --graph-link-hover: rgba(0, 255, 200, 0.8);
+  --graph-label: #888888;
+  --graph-label-hover: #ffffff;
+
+  /* 赛博朋克多彩节点色系 */
+  --cyber-cyan: #00d4ff;
+  --cyber-green: #00ff9f;
+  --cyber-purple: #b829dd;
+  --cyber-orange: #ff9500;
+  --cyber-pink: #ff3366;
+  --cyber-yellow: #ffdd00;
+}
+
+/* 赛博朋克主题滚动条 */
+[data-theme="cyberpunk"] ::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 200, 0.3);
+  border-radius: 4px;
+}
+
+[data-theme="cyberpunk"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 200, 0.5);
+}
+
+/* 赛博朋克选中文字 */
+[data-theme="cyberpunk"] ::selection {
+  background-color: rgba(0, 255, 200, 0.3);
+  color: #fff;
+}
+
+/* 赛博朋克网格背景 - 深空悬浮：更低的网格线不透明度 */
+[data-theme="cyberpunk"] .graph-container {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 50px 50px;
+}

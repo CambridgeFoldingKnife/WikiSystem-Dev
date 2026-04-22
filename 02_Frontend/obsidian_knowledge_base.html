@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nebula Mind - 个人知识库系统</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/echarts.min.5.4.3.js"></script>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: #e5e5e5;
+            overflow: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .neon-border {
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.1);
+            border: 1px solid rgba(0, 210, 255, 0.2);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2a2a2a;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #444;
+        }
+
+        .markdown-content h1 { font-size: 1.875rem; font-weight: 700; margin-bottom: 1.5rem; color: #fff; border-bottom: 1px solid #333; padding-bottom: 0.5rem; }
+        .markdown-content h2 { font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #00d2ff; }
+        .markdown-content p { line-height: 1.8; margin-bottom: 1rem; color: #ccc; }
+        .markdown-content code { font-family: 'JetBrains Mono', monospace; background: #1a1a1a; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.9em; color: #ff79c6; }
+        .markdown-content pre { background: #111; padding: 1rem; border-radius: 8px; border: 1px solid #222; margin: 1.5rem 0; overflow-x: auto; }
+        
+        .floating-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .floating-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+        }
+
+        .file-item:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .file-item.active {
+            background: rgba(0, 210, 255, 0.1);
+            border-left: 2px solid #00d2ff;
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col">
+<!-- 顶部状态栏 -->
+<header class="h-12 flex items-center justify-between px-4 border-b border-white/5 bg-[#0a0a0a] z-50">
+<div class="flex items-center space-x-4">
+<div class="flex space-x-2">
+<div class="w-3 h-3 rounded-full bg-red-500/50"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+<div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+</div>
+<div class="flex items-center space-x-2 text-xs text-gray-500">
+<iconify-icon class="text-lg cursor-pointer hover:text-white transition-colors" icon="ph:sidebar-simple-light"></iconify-icon>
+<span class="font-mono">NEBULA / Vault / AI_Research / Roadmap_2026.md</span>
+</div>
+</div>
+<div class="flex items-center space-x-6">
+<div class="relative group">
+<iconify-icon class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" icon="ph:magnifying-glass"></iconify-icon>
+<input class="bg-[#1a1a1a] border border-white/5 rounded-md px-10 py-1 text-xs w-64 focus:outline-none focus:border-cyan-500/50 transition-all" placeholder="全局搜索 (Ctrl + K)" type="text"/>
+</div>
+<div class="flex items-center space-x-3 text-gray-400">
+<iconify-icon class="text-lg text-cyan-500" icon="ph:cloud-check"></iconify-icon>
+<span class="text-[10px] font-mono uppercase tracking-widest">Synced: 2026-04-21 14:30</span>
+<iconify-icon class="text-lg cursor-pointer hover:text-white" icon="ph:gear-six"></iconify-icon>
+</div>
+</div>
+</header>
+<!-- 主体布局 -->
+<main class="flex-1 flex overflow-hidden">
+<!-- 左侧：文件树 -->
+<aside class="w-64 border-r border-white/5 flex flex-col bg-[#0d0d0d]">
+<div class="p-4 text-[10px] font-bold text-gray-500 uppercase tracking-widest flex items-center justify-between">
+<span>Explorer</span>
+<div class="flex space-x-2">
+<iconify-icon class="cursor-pointer hover:text-white" icon="ph:folder-plus"></iconify-icon>
+<iconify-icon class="cursor-pointer hover:text-white" icon="ph:file-plus"></iconify-icon>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar px-2 space-y-1">
+<!-- 文件夹项 -->
+<div class="group">
+<div class="flex items-center py-1.5 px-2 text-sm text-gray-400 cursor-pointer hover:text-gray-200">
+<iconify-icon class="mr-2 text-[10px]" icon="ph:caret-down-fill"></iconify-icon>
+<iconify-icon class="mr-2 text-cyan-500" icon="ph:folder-open-light"></iconify-icon>
+<span class="truncate">01 - 研究项目</span>
+</div>
+<div class="ml-4 space-y-0.5 border-l border-white/5 ml-4 pl-2">
+<div class="file-item active py-1 px-2 text-xs text-cyan-400 rounded cursor-pointer flex items-center">
+<iconify-icon class="mr-2" icon="ph:file-text"></iconify-icon>
+                            Roadmap_2026.md
+                        </div>
+<div class="file-item py-1 px-2 text-xs text-gray-500 rounded cursor-pointer flex items-center">
+<iconify-icon class="mr-2" icon="ph:file-text"></iconify-icon>
+                            LLM_Architectures.md
+                        </div>
+<div class="file-item py-1 px-2 text-xs text-gray-500 rounded cursor-pointer flex items-center">
+<iconify-icon class="mr-2" icon="ph:image"></iconify-icon>
+                            Concept_Diagram.svg
+                        </div>
+</div>
+</div>
+<div class="group">
+<div class="flex items-center py-1.5 px-2 text-sm text-gray-400 cursor-pointer hover:text-gray-200">
+<iconify-icon class="mr-2 text-[10px]" icon="ph:caret-right-fill"></iconify-icon>
+<iconify-icon class="mr-2 text-amber-500/70" icon="ph:folder-light"></iconify-icon>
+<span class="truncate">02 - 数字花园</span>
+</div>
+</div>
+<div class="group">
+<div class="flex items-center py-1.5 px-2 text-sm text-gray-400 cursor-pointer hover:text-gray-200">
+<iconify-icon class="mr-2 text-[10px]" icon="ph:caret-right-fill"></iconify-icon>
+<iconify-icon class="mr-2 text-purple-500/70" icon="ph:folder-light"></iconify-icon>
+<span class="truncate">03 - 个人生活</span>
+</div>
+</div>
+<!-- 孤立文件 -->
+<div class="pt-4 border-t border-white/5 mt-4">
+<div class="file-item py-1 px-2 text-xs text-gray-500 rounded cursor-pointer flex items-center">
+<iconify-icon class="mr-2 text-gray-600" icon="ph:hash"></iconify-icon>
+                        Daily_Review_2026-04-20.md
+                    </div>
+<div class="file-item py-1 px-2 text-xs text-gray-500 rounded cursor-pointer flex items-center">
+<iconify-icon class="mr-2 text-yellow-500/50" icon="ph:star-fill"></iconify-icon>
+                        Core_Philosophy.md
+                    </div>
+<div class="file-item py-1 px-2 text-xs text-gray-500 rounded cursor-pointer flex items-center">
+<iconify-icon class="mr-2" icon="ph:file-text"></iconify-icon>
+                        Archive_Index.md
+                    </div>
+<div class="file-item py-1 px-2 text-xs text-gray-500 rounded cursor-pointer flex items-center">
+<iconify-icon class="mr-2" icon="ph:file-text"></iconify-icon>
+                        Project_Venus.md
+                    </div>
+</div>
+</div>
+<div class="p-4 bg-[#0a0a0a] border-t border-white/5">
+<div class="flex items-center justify-between text-[10px] text-gray-600 font-mono">
+<span>STORAGE: 42.8 GB</span>
+<span class="text-cyan-900">82% USED</span>
+</div>
+<div class="w-full h-1 bg-white/5 mt-2 rounded-full overflow-hidden">
+<div class="h-full bg-cyan-900 w-[82%]"></div>
+</div>
+</div>
+</aside>
+<!-- 中间：知识图谱 -->
+<section class="flex-1 relative bg-black flex flex-col min-w-0">
+<div class="absolute top-4 left-4 z-10 flex space-x-2">
+<button class="glass-panel px-3 py-1 text-[10px] text-gray-400 hover:text-white rounded-full border border-white/10 flex items-center">
+<iconify-icon class="mr-1" icon="ph:graph-light"></iconify-icon> Local Graph
+                </button>
+<button class="glass-panel px-3 py-1 text-[10px] text-gray-400 hover:text-white rounded-full border border-white/10 flex items-center">
+<iconify-icon class="mr-1" icon="ph:faders-horizontal"></iconify-icon> Filter
+                </button>
+</div>
+<div class="w-full h-full" id="graph-container"></div>
+<div class="absolute bottom-6 right-6 z-20 flex flex-col space-y-3">
+<div class="flex flex-col space-y-1 items-end opacity-40 hover:opacity-100 transition-opacity">
+<span class="text-[10px] text-gray-500 font-mono">NODES: 1,284</span>
+<span class="text-[10px] text-gray-500 font-mono">LINKS: 4,921</span>
+</div>
+</div>
+</section>
+<!-- 右侧：内容预览 -->
+<aside class="w-[500px] border-l border-white/5 flex flex-col bg-[#0d0d0d] overflow-hidden">
+<div class="h-12 flex items-center justify-between px-6 border-b border-white/5">
+<div class="flex space-x-4">
+<button class="text-xs text-cyan-500 border-b-2 border-cyan-500 pb-3 mt-3">Preview</button>
+<button class="text-xs text-gray-500 hover:text-gray-300 pb-3 mt-3">Source</button>
+</div>
+<div class="flex space-x-3 text-gray-500">
+<iconify-icon class="cursor-pointer hover:text-white" icon="ph:pencil-line"></iconify-icon>
+<iconify-icon class="cursor-pointer hover:text-white" icon="ph:share-network"></iconify-icon>
+<iconify-icon class="cursor-pointer hover:text-white" icon="ph:dots-three-vertical-bold"></iconify-icon>
+</div>
+</div>
+<article class="flex-1 overflow-y-auto custom-scrollbar p-10 markdown-content">
+<div class="text-[10px] text-gray-600 mb-2 font-mono uppercase tracking-[0.2em]">Created: 2026-04-21 09:00</div>
+<h1>2026年通用人工智能演进路线图</h1>
+<p>进入2026年，AI 领域的核心矛盾已从单纯的参数规模竞争，转向了<strong>具身智能 (Embodied AI)</strong> 与 <strong>因果逻辑推理 (Causal Reasoning)</strong> 的深度融合。本篇笔记旨在梳理当前主流技术栈的架构演进。</p>
+<h2>1. 核心技术支柱</h2>
+<p>我们正在经历从 <em>Large Language Models</em> 到 <em>Large World Models</em> 的跨越。其核心改进包括：</p>
+<ul>
+<li class="flex items-start mb-2"><iconify-icon class="text-[6px] mt-2.5 mr-2 text-cyan-500" icon="ph:circle-fill"></iconify-icon> <span><strong>无限长上下文记忆：</strong> 采用分层稀疏注意力机制，实现百万级 Token 的瞬时检索。</span></li>
+<li class="flex items-start mb-2"><iconify-icon class="text-[6px] mt-2.5 mr-2 text-cyan-500" icon="ph:circle-fill"></iconify-icon> <span><strong>自适应认知映射：</strong> 模型能根据任务复杂度动态分配神经元计算路径。</span></li>
+<li class="flex items-start mb-2"><iconify-icon class="text-[6px] mt-2.5 mr-2 text-cyan-500" icon="ph:circle-fill"></iconify-icon> <span><strong>神经符号混合系统：</strong> 解决了传统神经网络在严谨数学逻辑下的幻觉问题。</span></li>
+</ul>
+<h2>2. 知识结构连接</h2>
+<p>当前的知识图谱（如图所示）显示了“神经科学”与“编译器设计”之间前所未有的强关联。这暗示了下一代 AI OS 的雏形。</p>
+<pre><code>// 模拟 2026 AGI 自主优化片段
+async function optimizeCognition(vault) {
+  const nexus = await vault.getGraphCenter();
+  return nexus.map(node =&gt; {
+    return refineLinkage(node, { mode: 'quantum-logic' });
+  });
+}</code></pre>
+<h2>3. 未来瞻望</h2>
+<p>随着本月底 <em>Project Venus</em> 的开源，我们将迎来个人知识库系统（PKM）的终极形态：系统不再是被动存储，而是作为一个时刻在线的<strong>思维镜像</strong>，在用户睡眠时自动整理碎片信息并生成新的逻辑连接。</p>
+</article>
+<!-- 底部操作提示 -->
+<div class="p-4 bg-[#0a0a0a] border-t border-white/5 text-[10px] text-gray-600 flex justify-between items-center font-mono">
+<div class="flex items-center space-x-4">
+<span>UTF-8</span>
+<span>MD / TEXT</span>
+<span>CHARS: 1,429</span>
+</div>
+<div class="flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_5px_rgba(34,197,94,0.5)]"></span>
+<span>ALIVE</span>
+</div>
+</div>
+</aside>
+</main>
+<!-- 悬浮上传按钮 -->
+<div class="fixed bottom-10 right-10 z-[100] flex flex-col items-center space-y-4">
+<button class="floating-btn w-14 h-14 bg-cyan-600 rounded-full flex items-center justify-center text-white shadow-lg shadow-cyan-500/20 group relative">
+<iconify-icon class="text-2xl" icon="ph:plus-bold"></iconify-icon>
+<!-- 悬浮菜单提示 -->
+<div class="absolute right-full mr-4 bg-[#1a1a1a] border border-white/10 px-3 py-2 rounded text-[10px] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none uppercase tracking-widest text-cyan-400">
+                New Note / Upload
+            </div>
+</button>
+</div>
+<script>
+        // 初始化知识图谱
+        const chartDom = document.getElementById('graph-container');
+        const myChart = echarts.init(chartDom);
+
+        const nodes = [
+            { id: 0, name: 'AI Research', symbolSize: 50, itemStyle: { color: '#00d2ff', shadowBlur: 20, shadowColor: '#00d2ff' } },
+            { id: 1, name: 'Neural Nets', symbolSize: 30 },
+            { id: 2, name: 'Embodied AI', symbolSize: 35 },
+            { id: 3, name: 'Project Venus', symbolSize: 40, itemStyle: { color: '#9d50bb', shadowBlur: 20, shadowColor: '#9d50bb' } },
+            { id: 4, name: 'PKM System', symbolSize: 25 },
+            { id: 5, name: 'Causal Inference', symbolSize: 20 },
+            { id: 6, name: 'AGI 2026', symbolSize: 45, itemStyle: { color: '#f39c12', shadowBlur: 20, shadowColor: '#f39c12' } },
+            { id: 7, name: 'Cognitive Science', symbolSize: 22 },
+            { id: 8, name: 'Vector Database', symbolSize: 18 },
+            { id: 9, name: 'Robotics', symbolSize: 28 },
+            { id: 10, name: 'Compiler', symbolSize: 15 },
+            { id: 11, name: 'Ethic Standards', symbolSize: 15 },
+            { id: 12, name: 'Quantum Computing', symbolSize: 20 },
+            { id: 13, name: 'Daily_Review', symbolSize: 12 }
+        ];
+
+        const links = [
+            { source: 0, target: 1 }, { source: 0, target: 2 }, { source: 0, target: 3 },
+            { source: 3, target: 4 }, { source: 6, target: 0 }, { source: 6, target: 3 },
+            { source: 2, target: 9 }, { source: 1, target: 5 }, { source: 5, target: 6 },
+            { source: 7, target: 1 }, { source: 8, target: 4 }, { source: 10, target: 0 },
+            { source: 11, target: 6 }, { source: 12, target: 1 }, { source: 13, target: 4 }
+        ];
+
+        const option = {
+            backgroundColor: 'transparent',
+            tooltip: { show: false },
+            series: [{
+                type: 'graph',
+                layout: 'force',
+                data: nodes,
+                links: links,
+                roam: true,
+                draggable: true,
+                focusNodeAdjacency: true,
+                label: {
+                    show: true,
+                    position: 'right',
+                    color: '#888',
+                    fontSize: 10,
+                    fontFamily: 'Inter'
+                },
+                force: {
+                    repulsion: 300,
+                    edgeLength: 120,
+                    gravity: 0.1
+                },
+                lineStyle: {
+                    color: 'rgba(255, 255, 255, 0.1)',
+                    width: 1,
+                    curveness: 0.1
+                },
+                itemStyle: {
+                    color: '#333'
+                },
+                emphasis: {
+                    focus: 'adjacency',
+                    lineStyle: {
+                        width: 3,
+                        color: '#00d2ff'
+                    },
+                    label: {
+                        color: '#fff',
+                        fontSize: 12
+                    }
+                }
+            }]
+        };
+
+        myChart.setOption(option);
+
+        window.addEventListener('resize', () => {
+            myChart.resize();
+        });
+
+        // 模拟交互：文件树点击效果
+        document.querySelectorAll('.file-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.file-item').forEach(i => i.classList.remove('active', 'text-cyan-400'));
+                document.querySelectorAll('.file-item').forEach(i => i.classList.add('text-gray-500'));
+                this.classList.add('active', 'text-cyan-400');
+                this.classList.remove('text-gray-500');
+            });
+        });
+    </script>
+</body>
+</html>
