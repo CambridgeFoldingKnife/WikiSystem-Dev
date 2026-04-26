@@ -1,113 +1,111 @@
 ---
 tags: [日志, 系统]
-created_date: 2026-04-21
+created_date: 2026-04-24
 alias: [系统日志, 操作记录]
 ---
 
 # 系统日志
 
 > 本文件由系统自动维护，只追加、不修改、不删除历史记录
+> 
+> 💡 systemLog是**孤立节点**，不与任何概念建立连接，环绕在主知识云团四周
 
 ## 时间线
 
-### 2026-04-22
+### 2026-04-25
 
-#### 09:35:49 - 知识摄入
-- **源文件**: labuladong-算法框架思维_20260422_093425.md
-- **生成节点**: 数据结构的本质理解, 算法的本质理解, 数据结构的存储方式, 数据结构的基本操作, 算法的穷举本质, 穷举的难点, 如何穷举, 如何聪明地穷举, 二叉树系列算法, 遍历思维模式, 分解问题思维模式
-- **节点数量**: 11
+#### 17:43:56 - 节点删除
+- **删除节点**: agent_autonomous_planning
+- **原节点数**: 62
+- **剩余节点**: 61
+- **影响连接**: 13
+- **状态**: ✅ 成功
+- **状态**: ✅ 成功
+
+
+#### 17:43:04 - 知识摄入
+- **源文件**: CamKnife-RAG-Technology_20260425_174159.md
+- **生成节点**: RAG核心流水线, 智能文本分片, 语义向量化与池化, 近似检索与重排机制, RAG贝叶斯概率框架, RAG全链路误差分析
+- **节点数量**: 6
 - **新增连接**: 0
 - **状态**: ✅ 成功
 
 
-#### 09:35:45 - 知识摄入
-- **源文件**: labuladong-算法框架思维_20260422_093425.md
-- **生成节点**: 数据结构本质理解, 算法本质理解, 数据结构存储方式, 数据结构基本操作, 算法穷举难点, 如何穷举, 如何聪明地穷举, 遍历思维模式, 分解问题思维模式, 算法优化技巧
-- **节点数量**: 10
+#### 17:42:53 - 知识摄入
+- **源文件**: CamKnife-RAG-Technology_20260425_174159.md
+- **生成节点**: RAG概率生成模型, 语义分片策略, 高维向量池化, 向量相似度度量, 近似最近邻检索, RAG误差传播链
+- **节点数量**: 6
 - **新增连接**: 0
 - **状态**: ✅ 成功
 
 
-#### 09:03:30 - 知识摄入
-- **源文件**: AndrejKarpathy-LLM个人知识库指南_20260422_090157.md
-- **生成节点**: Karpathy的个人知识库构建方法, Wiki模式对比RAG模式, 知识库工作模式, 知识库适用场景, 知识库架构, 知识库操作流程, 索引与日志, 工具建议, 知识库模式有效性, 社区实践精选, 自动化摄入与偏见发散检查
-- **节点数量**: 11
+### 2026-04-24
+
+#### 18:11:51 - 知识摄入
+- **源文件**: AndrejKarpathy-LLM个人知识库指南_20260424_181114.md
+- **生成节点**: incremental_knowledge_compilation, three_tier_kb_architecture, llm_editor_paradigm, dual_track_index_system, dynamic_consistency_verification
+- **节点数量**: 5
 - **新增连接**: 0
 - **状态**: ✅ 成功
 
 
-#### 08:44:55 - 知识摄入
-- **源文件**: AndrejKarpathy-LLM个人知识库指南_20260422_084428.md
-- **生成节点**: Andrej_Karpathy_知识库构建
-- **节点数量**: 1
-- **新增连接**: 2
+#### 18:11:50 - 知识摄入
+- **源文件**: AndrejKarpathy-LLM个人知识库指南_20260424_181114.md
+- **生成节点**: rag_accumulation_deficit, incremental_wiki_compilation, triple_layer_kb_architecture, maintenance_friction_elimination, query_as_compound_asset, schema_governance_and_linting
+- **节点数量**: 6
+- **新增连接**: 0
 - **状态**: ✅ 成功
 
 
-#### 08:44:20 - 节点删除
-- **删除文件**: AndrejKarpathy-LLM个人知识库指南_20260422_082029.md
-- **目录**: raw
-- **备注**: 不影响知识图谱
-- **状态**: ✅ 成功
-- **状态**: ✅ 成功
-
-
-#### 08:20:45 - 系统错误
-- **操作**: 知识编译
-- **错误信息**: API 返回的 JSON 解析失败: Unterminated string starting at: line 6 column 18 (char 125)
-原始内容: {
-  "nodes": [
-    {
-      "id": "Andrej_Karpathy_知识库构建",
-      "label": "Andrej Karpathy：如何用 LLM 构建个人知识库",
-      "content": "---\ntags: [知识库, LLM, 个人知识管理]\ncreated_date: 2024-05-19\nalias: [Karpathy知识库]\nsource: 文档内容\n---\n\n# Andrej Karpathy：如何用 LLM 构建个人知识库\n\n## 概述\n\n前几天 AI 领域知名专家 Andrej Karpathy 发布了一条推文，介绍他如何利用大型语言模型（LLMs）为各种感兴趣的研究主题构建个人知识库。这条推文获得了超过千万阅读量，引发广泛关注。\n\n大多数人在使用大模型处理文档时采用 RAG（检索增强生成）模式：你上传一批文件，LLM 在查询时检索相关片段并生成答案。这种方式虽然能用，但存在根本问题——LLM 每次都在从零重新发现知识，没有任何积累。问一个需要综合五份文档才能回答的问题，模型每次都
-- **状态**: ❌ 失败
+#### 18:10:41 - 知识摄入
+- **源文件**: AI真的能写好一个复杂的项目吗_20260424_181006.md
+- **生成节点**: complexity_nature_in_software, local_optima_trap, developer_baseline_law, tacit_knowledge_engineering, driver_collaboration_model, competency_redefinition_ai_era
+- **节点数量**: 6
+- **新增连接**: 0
 - **状态**: ✅ 成功
 
 
-#### 08:17:58 - 节点删除
-- **删除节点**: 测试文档
-- **原节点数**: 3
-- **剩余节点**: 2
-- **影响连接**: 1
-- **状态**: ✅ 成功
-- **状态**: ✅ 成功
-
-
-#### 08:17:54 - 节点删除
-- **删除节点**: Vue3
-- **原节点数**: 4
-- **剩余节点**: 3
-- **影响连接**: 1
-- **状态**: ✅ 成功
+#### 18:10:41 - 知识摄入
+- **源文件**: AI真的能写好一个复杂的项目吗_20260424_181006.md
+- **生成节点**: ai_coding_efficiency_trap, project_complexity_dimensions, developer_threshold_effect, human_ai_collaborative_workflow, ai_era_core_competency_shift
+- **节点数量**: 5
+- **新增连接**: 0
 - **状态**: ✅ 成功
 
 
-#### 08:15:34 - 节点删除
-- **删除节点**: Flask
-- **原节点数**: 5
-- **剩余节点**: 4
-- **影响连接**: 1
-- **状态**: ✅ 成功
-- **状态**: ✅ 成功
-
-
-#### 08:15:31 - 节点删除
-- **删除文件**: 测试文档_20260421_224620.md
-- **目录**: raw
-- **备注**: 不影响知识图谱
-- **状态**: ✅ 成功
+#### 18:09:58 - 知识摄入
+- **源文件**: juejin_Prompt、Agent、Function Call、Skill、MCP，傻傻分不清楚？_20260424_180922.md
+- **生成节点**: prompt_engineering_paradigm, function_calling_mechanism, agent_autonomous_planning, domain_skill_encapsulation, mcp_standard_protocol, ai_app_layered_evolution
+- **节点数量**: 6
+- **新增连接**: 0
 - **状态**: ✅ 成功
 
 
-### 2026-04-21
+#### 18:09:55 - 知识摄入
+- **源文件**: juejin_Prompt、Agent、Function Call、Skill、MCP，傻傻分不清楚？_20260424_180922.md
+- **生成节点**: prompt_intent_translation, function_call_binding, react_agent_loop, skill_encapsulation, mcp_protocol_standard, ai_architecture_layers
+- **节点数量**: 6
+- **新增连接**: 0
+- **状态**: ✅ 成功
 
-#### 23:03:22 - 系统初始化
+
+#### 18:06:39 - 知识摄入
+- **源文件**: 向量数据库全解析_技术博客_20260424_180559.md
+- **生成节点**: 向量检索数据模型, 近似搜索双重优化目标, FLAT暴力检索机制, IVF分桶聚类索引, HNSW分层图导航算法, 向量量化压缩技术(PQSQ), Rerank重排精调机制
+- **节点数量**: 7
+- **新增连接**: 0
+- **状态**: ✅ 成功
+
+
+#### 18:06:37 - 知识摄入
+- **源文件**: 向量数据库全解析_技术博客_20260424_180559.md
+- **生成节点**: vector_search_objectives, flat_brute_force, ivf_clustering_index, hnsw_graph_index, vector_quantization, rerank_mechanism, metadata_filtering
+- **节点数量**: 7
+- **新增连接**: 0
+- **状态**: ✅ 成功
+
+
+#### 18:02:56 - 系统初始化
 - **操作**: 系统启动
 - **状态**: ✅ 成功
 - **备注**: index.md 和 systemLog.md 已创建
-
-
-## 相关概念
-
-- [[Andrej_Karpathy_知识库构建]]

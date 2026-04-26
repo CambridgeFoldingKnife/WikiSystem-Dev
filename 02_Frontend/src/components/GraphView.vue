@@ -59,6 +59,9 @@ let zoom = null
 let isCanvasDragging = false
 let dragStartPos = { x: 0, y: 0 }
 
+// 边界约束变量（模块级，供 tick 和 resize 共享）
+let boundMinX = 60, boundMaxX = 740, boundMinY = 60, boundMaxY = 540
+
 // 从 CSS 变量获取主题色
 const getThemeColors = () => {
   const root = getComputedStyle(document.documentElement)
@@ -172,17 +175,34 @@ const initGraph = (data) => {
   nodeCount.value = nodes.length
   edgeCount.value = links.length
 
-  // 创建力导向模拟 - 平衡紧凑度和可读性
+  // 更新模块级边界约束
+  const margin = 60
+  boundMaxX = width - margin
+  boundMaxY = finalHeight - margin
+  boundMinX = margin
+  boundMinY = margin
+
+  // 创建力导向模拟 - 增强中心引力防止孤立节点飞出
   simulation = d3.forceSimulation(nodes)
-    .force('link', d3.forceLink(links).id(d => d.id).distance(160).strength(0.8))
-    .force('charge', d3.forceManyBody().strength(d => -200 - d.linkCount * 30))
-    .force('center', d3.forceCenter(width / 2, finalHeight / 2).strength(0.05))
-    .force('collision', d3.forceCollide().radius(d => getNodeSize(d) + 12).strength(0.8))
-    .force('x', d3.forceX(width / 2).strength(0.02))
-    .force('y', d3.forceY(finalHeight / 2).strength(0.02))
+    .force('link', d3.forceLink(links).id(d => d.id).distance(140).strength(0.9))
+    .force('charge', d3.forceManyBody().strength(d => {
+      // 孤立节点使用较弱的排斥力，已连接节点使用正常排斥力
+      if (d.linkCount === 0) return -80
+      return -180 - d.linkCount * 25
+    }))
+    .force('center', d3.forceCenter(width / 2, finalHeight / 2).strength(0.12))
+    .force('collision', d3.forceCollide().radius(d => getNodeSize(d) + 15).strength(0.9))
+    .force('x', d3.forceX(width / 2).strength(d => {
+      // 孤立节点使用更强的X轴引力，将其拉回中心
+      return d.linkCount === 0 ? 0.15 : 0.05
+    }))
+    .force('y', d3.forceY(finalHeight / 2).strength(d => {
+      // 孤立节点使用更强的Y轴引力，将其拉回中心
+      return d.linkCount === 0 ? 0.15 : 0.05
+    }))
     .alpha(1)
-    .alphaDecay(0.02)
-    .velocityDecay(0.35)
+    .alphaDecay(0.015)
+    .velocityDecay(0.4)
 
   // 绘制连线 - 深空悬浮风格
   linkElements = g.append('g')
@@ -256,8 +276,15 @@ const initGraph = (data) => {
     .on('mouseenter', (event, d) => highlightNode(d))
     .on('mouseleave', resetHighlight)
 
-  // 模拟更新位置
+  // 模拟更新位置 - 添加边界约束防止节点飞出画布
   simulation.on('tick', () => {
+    // 约束节点位置在画布边界内（使用模块级变量）
+    nodes.forEach(d => {
+      const nodeRadius = getNodeSize(d) + 20 // 加上标签空间
+      d.x = Math.max(boundMinX + nodeRadius, Math.min(boundMaxX - nodeRadius, d.x))
+      d.y = Math.max(boundMinY + nodeRadius, Math.min(boundMaxY - nodeRadius, d.y))
+    })
+
     linkElements
       .attr('x1', d => d.source.x)
       .attr('y1', d => d.source.y)
@@ -619,19 +646,37 @@ const handleResize = () => {
   const width = graphDom.value.clientWidth
   const height = graphDom.value.clientHeight
   
+  // 更新模块级边界约束
+  const margin = 60
+  boundMaxX = width - margin
+  boundMaxY = height - margin
+  boundMinX = margin
+  boundMinY = margin
+  
+  // 重置transform状态，防止布局变化后拖拽异常
+  transform = d3.zoomIdentity
+  svg.call(zoom.transform, transform)
+  
   // 更新 SVG 尺寸
   d3.select(svgRef.value)
     .attr('width', width)
     .attr('height', height)
     .attr('viewBox', [0, 0, width, height])
   
+  // 将节点位置重置到新的中心点，让力导向重新分布
+  nodes.forEach(node => {
+    node.x = width / 2 + (Math.random() - 0.5) * 100
+    node.y = height / 2 + (Math.random() - 0.5) * 100
+  })
+  
   // 更新力导向模拟的中心点和碰撞检测
   simulation
-    .force('center', d3.forceCenter(width / 2, height / 2).strength(0.05))
-    .force('collision', d3.forceCollide().radius(d => getNodeSize(d) + 12).strength(0.8))
-    .force('x', d3.forceX(width / 2).strength(0.02))
-    .force('y', d3.forceY(height / 2).strength(0.02))
-    .alpha(0.5)
+    .force('center', d3.forceCenter(width / 2, height / 2).strength(0.12))
+    .force('collision', d3.forceCollide().radius(d => getNodeSize(d) + 15).strength(0.9))
+    .force('x', d3.forceX(width / 2).strength(d => d.linkCount === 0 ? 0.15 : 0.05))
+    .force('y', d3.forceY(height / 2).strength(d => d.linkCount === 0 ? 0.15 : 0.05))
+    .alpha(1)
+    .alphaDecay(0.015)
     .restart()
 }
 
